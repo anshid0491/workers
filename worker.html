@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | WorkForce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-top: 24px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo-container" style="margin-bottom: 0;">
+                <div class="logo-icon" style="width: 48px; height: 48px; margin: 0 0 12px 0;">
+                    <i data-lucide="layers" style="color: white; width: 24px; height: 24px;"></i>
+                </div>
+                <h2 class="logo-text" style="font-size: 1.5rem;">WorkForce</h2>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-link active">
+                    <i data-lucide="user"></i>
+                    My Profile
+                </a>
+                <a href="#" class="nav-link">
+                    <i data-lucide="clock"></i>
+                    Time Logs
+                </a>
+                <a href="#" class="nav-link">
+                    <i data-lucide="camera"></i>
+                    Work Photos
+                </a>
+            </nav>
+
+            <button id="logoutBtn" class="btn btn-outline" style="margin-top: auto; width: 100%;">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <img id="workerAvatar" src="" class="avatar"
+                        style="width: 80px; height: 80px; border: 3px solid var(--primary);">
+                    <div>
+                        <h1 style="font-size: 2rem; font-weight: 700;" id="workerName">Worker Name</h1>
+                        <p style="color: var(--text-secondary);" id="workerRole">Position</p>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div id="currentTime" style="font-size: 1.25rem; font-weight: 600;">00:00:00</div>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Current Work Session</p>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Estimated Salary</span>
+                    <span class="stat-value" id="currentSalary">$0</span>
+                    <span class="stat-trend trend-up">Current Month</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Days Present</span>
+                    <span class="stat-value" id="currentAttendance">0</span>
+                    <span class="stat-trend trend-up">Monthly Target: 25</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Working Hours</span>
+                    <span class="stat-value" id="currentHours">0h</span>
+                    <span class="stat-trend trend-up">Productive</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="margin-bottom: 20px; font-weight: 600;">Attendance History</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- History injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="margin-bottom: 8px; font-weight: 600;">Work Progression</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 20px;">Upload proof of
+                        work or daily progress.</p>
+
+                    <div class="upload-area" id="dropZone">
+                        <i data-lucide="upload-cloud"
+                            style="width: 48px; height: 48px; color: var(--text-secondary); margin-bottom: 12px;"></i>
+                        <p style="font-weight: 500;">Click or drag photos to upload</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">PNG, JPG up to
+                            10MB</p>
+                    </div>
+
+                    <div class="preview-grid" id="previewGrid">
+                        <!-- Previews injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="worker.js"></script>
+</body>
+
+</html>

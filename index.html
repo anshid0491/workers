@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkForce | Premium Work Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-card login-card animate-fade-in">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="layers" style="color: white; width: 32px; height: 32px;"></i>
+                </div>
+                <h1 class="logo-text">WorkForce</h1>
+            </div>
+            
+            <p class="subtitle">Streamline your workflow with precision and style.</p>
+            
+            <button id="googleLogin" class="btn google-btn">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="google-icon">
+                Continue with Google
+            </button>
+            
+            <div style="margin: 24px 0; display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                <hr style="flex-grow: 1; border: 0; border-top: 1px solid var(--glass-border);">
+                <span style="font-size: 0.8rem;">OR SELECT ROLE</span>
+                <hr style="flex-grow: 1; border: 0; border-top: 1px solid var(--glass-border);">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <button id="mockAdmin" class="btn btn-outline" style="font-size: 0.9rem;">
+                    <i data-lucide="shield-check" style="width: 18px;"></i>
+                    Admin
+                </button>
+                <button id="mockWorker" class="btn btn-outline" style="font-size: 0.9rem;">
+                    <i data-lucide="user" style="width: 18px;"></i>
+                    Worker
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('googleLogin').addEventListener('click', () => {
+            // Mock login logic
+            console.log('Google login initiated');
+            alert('Google login simulated. Please choose a role below for testing.');
+        });
+
+        document.getElementById('mockAdmin').addEventListener('click', () => {
+            localStorage.setItem('userRole', 'admin');
+            localStorage.setItem('userName', 'Admin User');
+            window.location.href = 'admin.html';
+        });
+
+        document.getElementById('mockWorker').addEventListener('click', () => {
+            localStorage.setItem('userRole', 'worker');
+            localStorage.setItem('userName', 'John Doe');
+            window.location.href = 'worker.html';
+        });
+    </script>
+</body>
+</html>

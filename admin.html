@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | WorkForce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo-container" style="margin-bottom: 0;">
+                <div class="logo-icon" style="width: 48px; height: 48px; margin: 0 0 12px 0;">
+                    <i data-lucide="layers" style="color: white; width: 24px; height: 24px;"></i>
+                </div>
+                <h2 class="logo-text" style="font-size: 1.5rem;">WorkForce</h2>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" id="nav-sites">
+                    <i data-lucide="map-pin"></i>
+                    Sites
+                </a>
+                <a href="#" class="nav-link" id="nav-workers">
+                    <i data-lucide="users"></i>
+                    Workers
+                </a>
+                <a href="#" class="nav-link" id="nav-attendance">
+                    <i data-lucide="calendar"></i>
+                    Attendance
+                </a>
+                <a href="#" class="nav-link" id="nav-salaries">
+                    <i data-lucide="wallet"></i>
+                    Salaries
+                </a>
+                <a href="#" class="nav-link" id="nav-settings">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </a>
+            </nav>
+
+            <button id="logoutBtn" class="btn btn-outline" style="margin-top: auto; width: 100%;">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <div>
+                    <h1 style="font-size: 2rem; font-weight: 700;" id="pageTitle">Sites Management</h1>
+                    <p style="color: var(--text-secondary);">Welcome back, <span id="adminName">Admin</span></p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-outline" id="filterBtn">
+                        <i data-lucide="filter"></i> Filter
+                    </button>
+                    <!-- Sites Actions -->
+                    <button class="btn btn-primary" id="newSiteBtn">
+                        <i data-lucide="plus"></i>
+                        New Sites
+                    </button>
+                    <!-- Workers Actions -->
+                    <button class="btn btn-primary" id="addWorkerBtn" style="display: none;">
+                        <i data-lucide="user-plus"></i>
+                        Add Worker
+                    </button>
+                </div>
+            </header>
+
+            <div id="sites-view">
+                <div class="stats-grid">
+                    <div class="glass-card stat-card" id="card-active-sites" style="cursor: pointer;">
+                        <span class="stat-label">Active Sites</span>
+                        <span class="stat-value" id="activeSites">0</span>
+                        <span class="stat-trend trend-up">
+                            <i data-lucide="activity" style="width: 14px;"></i>
+                            Running smoothly
+                        </span>
+                    </div>
+                    <div class="glass-card stat-card" id="card-total-workers" style="cursor: pointer;">
+                        <span class="stat-label">Total Workers Deployed</span>
+                        <span class="stat-value" id="deployedWorkers">0</span>
+                        <span class="stat-trend trend-up">
+                            <i data-lucide="users" style="width: 14px;"></i>
+                            Across all sites
+                        </span>
+                    </div>
+                    <div class="glass-card stat-card" id="card-pending-approvals" style="cursor: pointer;">
+                        <span class="stat-label">Pending Approvals</span>
+                        <span class="stat-value" id="pendingSites">0</span>
+                        <span class="stat-trend trend-down">
+                            <i data-lucide="alert-circle" style="width: 14px;"></i>
+                            Requires attention
+                        </span>
+                    </div>
+                </div>
+
+                <div class="glass-card table-container">
+                    <div
+                        style="padding: 24px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-weight: 600;">All Sites</h3>
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" placeholder="Search sites..."
+                                style="padding: 8px 16px; width: 200px; font-size: 0.875rem;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Site Name</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Workers</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sitesTableBody">
+                            <!-- Sites injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Workers View -->
+            <div id="workers-view" style="display: none;">
+
+                <div class="glass-card table-container">
+                    <div
+                        style="padding: 24px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-weight: 600;">Worker Management</h3>
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" placeholder="Search workers..."
+                                style="padding: 8px 16px; width: 200px; font-size: 0.875rem;">
+                            <button class="btn btn-primary" id="paySalariesBtn" style="background: var(--secondary);">
+                                <i data-lucide="wallet"></i>
+                                Pay Salaries
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Worker</th>
+                                <th>Role</th>
+                                <th>Attendance</th>
+                                <th>Hours</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workerTableBody">
+                            <!-- Workers will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Site Details View -->
+            <div id="site-details-view" style="display: none;">
+                <button class="btn btn-outline" id="backToSitesBtn" style="margin-bottom: 24px;">
+                    <i data-lucide="arrow-left"></i> Back to Sites
+                </button>
+
+                <div class="glass-card" style="padding: 32px; margin-bottom: 32px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 8px;" id="detailSiteName">
+                                Site Name</h2>
+                            <p style="color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="map-pin" style="width: 16px;"></i>
+                                <span id="detailSiteLocation">Location</span>
+                            </p>
+                        </div>
+                        <span class="status-badge" id="detailSiteStatus"
+                            style="font-size: 0.875rem; padding: 6px 16px;">Active</span>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <!-- Assigned Workers -->
+                    <div class="glass-card" style="padding: 24px;">
+                        <h3
+                            style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="users" style="color: var(--success);"></i>
+                            Assigned Workers
+                        </h3>
+                        <div id="assignedWorkersList"
+                            style="display: flex; flex-direction: column; gap: 12px; min-height: 200px;">
+                            <!-- Assigned workers injected here -->
+                            <p style="color: var(--text-secondary); text-align: center; margin-top: 40px;">No workers
+                                assigned yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Available Workers -->
+                    <div class="glass-card" style="padding: 24px;">
+                        <h3
+                            style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="user-plus" style="color: var(--primary);"></i>
+                            Available Workers
+                        </h3>
+                        <div id="availableWorkersList"
+                            style="display: flex; flex-direction: column; gap: 12px; min-height: 200px;">
+                            <!-- Available workers injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance View -->
+            <div id="attendance-view" style="display: none;">
+                <div class="glass-card" style="margin-bottom: 24px;">
+                    <div style="padding: 24px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div class="toggle-container"
+                                    style="display: flex; gap: 4px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 8px; border: 1px solid var(--glass-border);">
+                                    <button id="btn-attendance-workers" class="btn-toggle active"
+                                        style="padding: 6px 12px; border-radius: 6px; border: none; background: var(--primary); color: white; cursor: pointer; transition: all 0.2s;">Workers</button>
+                                    <button id="btn-attendance-renters" class="btn-toggle"
+                                        style="padding: 6px 12px; border-radius: 6px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s;">Renters</button>
+                                </div>
+                                <div
+                                    style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 8px; border: 1px solid var(--glass-border);">
+                                    <i data-lucide="calendar" style="width: 16px; color: var(--text-secondary);"></i>
+                                    <input type="date" id="attendanceDate"
+                                        style="background: transparent; border: none; padding: 4px; color: white; outline: none;">
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-outline" id="attendanceReportBtn">
+                                    <i data-lucide="bar-chart-2"></i> Yearly Report
+                                </button>
+                                <button class="btn btn-primary" id="saveAttendanceBtn">
+                                    <i data-lucide="save"></i> Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Worker</th>
+                                    <th>Site</th>
+                                    <th>Status</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Attendance rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Salaries View -->
+            <div id="salaries-view" style="display: none;">
+                <div class="glass-card table-container">
+                    <div
+                        style="padding: 24px 32px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-weight: 800; font-size: 1.5rem;">Worker Salaries</h3>
+                        <div class="search-container">
+                            <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                            <input type="text" id="salarySearch" placeholder="Search workers..." class="search-input"
+                                style="width: 250px;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Worker</th>
+                                <th>Role</th>
+                                <th>Monthly Salary</th>
+                                <th>Worked</th>
+                                <th>Earned</th>
+                                <th>Paid</th>
+                                <th>Balance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salariesTableBody">
+                            <!-- Salary rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Salary Details View (History) -->
+            <div id="salary-details-view" style="display: none;">
+                <button class="btn btn-outline" id="backToSalariesBtn" style="margin-bottom: 24px;">
+                    <i data-lucide="arrow-left"></i> Back to Salaries
+                </button>
+
+                <div class="glass-card" style="padding: 32px; margin-bottom: 32px;">
+                    <div style="display: flex; gap: 24px; align-items: center;">
+                        <img id="salaryDetailAvatar" src=""
+                            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 8px;" id="salaryDetailName">
+                                Worker Name</h2>
+                            <p style="color: var(--text-secondary);" id="salaryDetailRole">Role</p>
+                            <div style="display: flex; gap: 16px; margin-top: 16px;">
+                                <div class="badge"
+                                    style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 4px;">
+                                    Base: <span id="salaryDetailBase">$0</span>/mo
+                                </div>
+                                <div class="badge"
+                                    style="background: rgba(34, 197, 94, 0.1); color: var(--success); padding: 4px 12px; border-radius: 4px;">
+                                    Earned: <span id="salaryDetailEarned">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card table-container">
+                    <div style="padding: 24px; border-bottom: 1px solid var(--glass-border);">
+                        <h3 style="font-weight: 600;">Earning History</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Rate (Daily)</th>
+                                <th>Earned Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salaryHistoryTableBody">
+                            <!-- History rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                    <!-- Appearance Settings -->
+                    <div class="glass-card" style="padding: 32px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 10px; background: rgba(99, 102, 241, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                <i data-lucide="palette"></i>
+                            </div>
+                            <h3 style="font-weight: 700; font-size: 1.25rem;">Appearance</h3>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid var(--glass-border);">
+                                <div>
+                                    <div style="font-weight: 600; margin-bottom: 4px;">Light Mode</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-secondary);">Toggle between light
+                                        and dark theme</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="themeToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Settings (Trash) -->
+                    <div class="glass-card" style="padding: 32px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 10px; background: rgba(239, 68, 68, 0.1); display: flex; align-items: center; justify-content: center; color: var(--danger);">
+                                <i data-lucide="trash-2"></i>
+                            </div>
+                            <h3 style="font-weight: 700; font-size: 1.25rem;">System & Trash</h3>
+                        </div>
+
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">Manage your data collections. Be
+                            careful, these actions are permanent.</p>
+
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="btn btn-outline"
+                                style="width: 100%; justify-content: space-between; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"
+                                onclick="clearCollection('attendance')">
+                                <span>Clear Attendance History</span>
+                                <i data-lucide="chevron-right" style="width: 18px;"></i>
+                            </button>
+                            <button class="btn btn-outline"
+                                style="width: 100%; justify-content: space-between; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"
+                                onclick="clearCollection('salaries')">
+                                <span>Clear Payment History</span>
+                                <i data-lucide="chevron-right" style="width: 18px;"></i>
+                            </button>
+                            <button class="btn btn-outline"
+                                style="width: 100%; justify-content: space-between; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"
+                                onclick="clearCollection('workers')">
+                                <span>Clear All Workers</span>
+                                <i data-lucide="chevron-right" style="width: 18px;"></i>
+                            </button>
+                            <button class="btn btn-outline"
+                                style="width: 100%; justify-content: space-between; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"
+                                onclick="clearCollection('sites')">
+                                <span>Clear All Sites</span>
+                                <i data-lucide="chevron-right" style="width: 18px;"></i>
+                            </button>
+                            <button class="btn btn-outline"
+                                style="width: 100%; justify-content: space-between; color: var(--danger); border-color: rgba(239, 68, 68, 0.2); margin-top: 12px; background: rgba(239, 68, 68, 0.05);"
+                                onclick="resetSystem()">
+                                <span>Factory Reset System</span>
+                                <i data-lucide="alert-triangle" style="width: 18px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Report Modal -->
+            <div class="modal-backdrop" id="reportModalBackdrop">
+                <div class="glass-card modal" style="max-width: 800px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2 style="font-weight: 700;">Yearly Attendance Report (<span
+                                id="currentYearDisplay">2026</span>)</h2>
+                        <button class="btn btn-outline" id="closeReportModal" style="padding: 8px;">
+                            <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-container" style="margin-top: 0; max-height: 400px; overflow-y: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Worker</th>
+                                    <th>Leaves (Yr)</th>
+                                    <th>Present (Mo)</th>
+                                    <th>Earned</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody">
+                                <!-- Report rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for adding/updating -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="glass-card modal">
+            <h2 style="margin-bottom: 24px;">Update Worker Record</h2>
+            <form id="updateForm">
+                <div class="form-group">
+                    <label for="workerSelect">Select Worker</label>
+                    <select id="workerSelect" required></select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label for="salaryInput">Salary ($)</label>
+                        <input type="number" id="salaryInput" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceInput">Days Present</label>
+                        <input type="number" id="attendanceInput" placeholder="Total days">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="statusInput">Today's Status</label>
+                    <select id="statusInput">
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 12px;">
+                    <button type="button" class="btn btn-outline" id="closeModal" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal for adding new site -->
+    <div class="modal-backdrop" id="siteModalBackdrop">
+        <div class="glass-card modal">
+            <h2 style="margin-bottom: 24px;">Add New Site</h2>
+            <form id="newSiteForm">
+                <div class="form-group">
+                    <label for="siteName">Site Name</label>
+                    <input type="text" id="siteName" placeholder="e.g. Downtown Complex" required>
+                </div>
+                <div class="form-group">
+                    <label for="siteLocation">Location</label>
+                    <input type="text" id="siteLocation" placeholder="e.g. 123 Main St" required>
+                </div>
+                <div class="form-group">
+                    <label for="siteStatus">Status</label>
+                    <select id="siteStatus">
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-outline" id="closeSiteModal" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Create Site</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal for adding new worker -->
+    <div class="modal-backdrop" id="addWorkerModalBackdrop">
+        <div class="glass-card modal">
+            <h2 style="margin-bottom: 24px;">Add New Worker</h2>
+            <form id="addWorkerForm">
+                <div class="form-group">
+                    <label for="newWorkerName">Full Name</label>
+                    <input type="text" id="newWorkerName" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="newWorkerRole">Role / Position</label>
+                    <input type="text" id="newWorkerRole" placeholder="e.g. Carpenter" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label for="newWorkerSalary">Monthly Salary</label>
+                        <input type="number" id="newWorkerSalary" placeholder="5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newWorkerHours">Initial Hours</label>
+                        <input type="number" id="newWorkerHours" value="0">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-outline" id="closeAddWorkerModal"
+                        style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Worker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Salary Payment Modal -->
+    <div class="modal-backdrop" id="paymentModalBackdrop">
+        <div class="glass-card modal">
+            <h2 style="margin-bottom: 24px;">Record Salary Payment</h2>
+            <p style="margin-bottom: 24px; color: var(--text-secondary);">Recording payment for <strong
+                    id="payWorkerName" style="color: white;">Worker</strong></p>
+            <form id="paymentForm">
+                <input type="hidden" id="payWorkerId">
+                <div class="form-group">
+                    <label for="payAmount">Amount ($)</label>
+                    <input type="number" id="payAmount" placeholder="Enter amount paid" required>
+                </div>
+                <div class="form-group">
+                    <label for="payDate">Date</label>
+                    <input type="date" id="payDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="payNote">Note (Optional)</label>
+                    <input type="text" id="payNote" placeholder="e.g. Advance payment">
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-outline" id="closePaymentModal"
+                        style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Record Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

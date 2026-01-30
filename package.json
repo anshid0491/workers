@@ -1,0 +1,12 @@
+{
+  "name": "workforce-tracker",
+  "version": "1.0.0",
+  "description": "Premium Work Tracker",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx servor . index.html 8080 --browse"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
